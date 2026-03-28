@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useRef } from 'react'
+import Image from 'next/image'
 import { createClient } from '@/lib/supabase/client'
 import { User, Camera, Loader2 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
@@ -28,7 +29,7 @@ export default function AvatarUpload({ userId, initialUrl }: AvatarUploadProps) 
       const fileExt = file.name.split('.').pop()
       const filePath = `${userId}/${Math.random()}.${fileExt}`
 
-      const { error: uploadError, data } = await supabase.storage
+      const { error: uploadError } = await supabase.storage
         .from('avatars')
         .upload(filePath, file, {
           upsert: true
@@ -66,7 +67,7 @@ export default function AvatarUpload({ userId, initialUrl }: AvatarUploadProps) 
       <div className="relative group">
         <div className="w-44 h-44 rounded-[2.5rem] bg-gradient-to-br from-blue-100 to-indigo-100 flex items-center justify-center border-8 border-white shadow-2xl overflow-hidden relative transition-transform hover:scale-[1.02] duration-500">
           {avatarUrl ? (
-            <img src={avatarUrl} alt="Profile" className="w-full h-full object-cover" />
+            <Image src={avatarUrl} alt="Profile" width={176} height={176} className="w-full h-full object-cover" unoptimized />
           ) : (
             <User className="w-16 h-16 text-blue-400 drop-shadow-sm" />
           )}

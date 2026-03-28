@@ -1,6 +1,7 @@
 'use client'
 
 import { useResumeStore, Experience, Education } from '@/store/useResumeStore'
+import Image from 'next/image'
 import { v4 as uuidv4 } from 'uuid'
 import { Plus, Trash2, Brain, ChevronDown, ChevronRight, GripVertical, Upload } from 'lucide-react'
 import { useState, useRef } from 'react'
@@ -77,7 +78,7 @@ export default function ResumeForm() {
             <div className="flex items-center space-x-6 mb-4">
               <div className="w-24 h-24 rounded-full bg-gray-100 border border-gray-300 flex items-center justify-center overflow-hidden shrink-0">
                 {data.personal_info.photo_url ? (
-                  <img src={data.personal_info.photo_url} alt="Profile" className="w-full h-full object-cover" />
+                  <Image src={data.personal_info.photo_url} alt="Profile" width={96} height={96} className="w-full h-full object-cover" unoptimized />
                 ) : (
                   <span className="text-sm text-gray-400">No Photo</span>
                 )}
@@ -191,7 +192,7 @@ export default function ResumeForm() {
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className={labelClass}>Father's Name *</label>
+                <label className={labelClass}>Father&apos;s Name *</label>
                 <input 
                   type="text" 
                   value={data.personal_info.fathers_name} 
@@ -371,7 +372,7 @@ export default function ResumeForm() {
         <SectionHeader id="experience" title="Work Experience" />
         {openSection === 'experience' && (
           <div className="space-y-4 animate-in fade-in slide-in-from-top-2">
-            {data.experience.map((exp: Experience, index: number) => (
+            {data.experience.map((exp: Experience) => (
               <div key={exp.id} className="p-5 border border-gray-200 rounded-lg bg-white shadow-sm relative group">
                 <button 
                   onClick={() => removeExperience(exp.id)}

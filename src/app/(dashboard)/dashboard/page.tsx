@@ -1,7 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { Plus, FileText, Download, MoreVertical, LogOut, User } from 'lucide-react'
+import { Plus, FileText, LogOut, User } from 'lucide-react'
 import { formatDistanceToNow } from 'date-fns'
 
 export const dynamic = 'force-dynamic'

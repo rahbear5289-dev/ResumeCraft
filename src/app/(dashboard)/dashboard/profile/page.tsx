@@ -3,14 +3,12 @@ import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import {
   User,
-  Mail,
   Briefcase,
   MapPin,
   Phone,
   AtSign,
   ChevronLeft,
   Save,
-  Camera,
   AlertCircle,
   CheckCircle2
 } from 'lucide-react'

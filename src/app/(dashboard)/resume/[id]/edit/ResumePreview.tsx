@@ -1,6 +1,7 @@
 'use client'
 
 import { useResumeStore } from '@/store/useResumeStore'
+import Image from 'next/image'
 import { Mail, Phone, MapPin, Globe } from 'lucide-react'
 
 export default function ResumePreview() {
@@ -50,11 +51,13 @@ export default function ResumePreview() {
 
         {/* Profile Photo */}
         {data.personal_info.photo_url && (
-          <div className="w-24 h-28 ml-6 shrink-0 border border-gray-300 shadow-sm bg-gray-100 overflow-hidden">
-            <img 
+          <div className="w-24 h-28 ml-6 shrink-0 border border-gray-300 shadow-sm bg-gray-100 overflow-hidden relative">
+            <Image 
               src={data.personal_info.photo_url} 
               alt="Profile" 
-              className="w-full h-full object-cover"
+              fill
+              className="object-cover"
+              unoptimized
             />
           </div>
         )}
@@ -181,7 +184,7 @@ export default function ResumePreview() {
               <tbody>
                 {data.personal_info.fathers_name && (
                   <tr>
-                    <td className="py-1 font-semibold w-1/2 align-top">Father's Name</td>
+                    <td className="py-1 font-semibold w-1/2 align-top">Father&apos;s Name</td>
                     <td className="py-1 w-1/2">: {data.personal_info.fathers_name}</td>
                   </tr>
                 )}

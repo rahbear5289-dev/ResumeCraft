@@ -6,15 +6,22 @@ import { createClient } from '@/lib/supabase/client'
 import ResumeForm from './ResumeForm'
 import ResumePreview from './ResumePreview'
 import CustomizePanel from './CustomizePanel'
-import { Save, Download, ChevronLeft, Loader2, Sparkles, Check, Settings2 } from 'lucide-react'
+import { Download, ChevronLeft, Loader2, Sparkles, Check, Settings2 } from 'lucide-react'
 import Link from 'next/link'
 import jsPDF from 'jspdf'
 import html2canvas from 'html2canvas'
 
-export default function EditorClient({ initialData, metadata }: { initialData: any, metadata: any }) {
+export default function EditorClient({ initialData, metadata }: { 
+  initialData: ResumeData, 
+  metadata: { 
+    id: string, 
+    template_id: string, 
+    accent_color: string, 
+    font_family: string 
+  } & Record<string, unknown> 
+}) {
   const loadData = useResumeStore(state => state.loadData)
   const data = useResumeStore(state => state.data)
-  const [isSaving, setIsSaving] = useState(false)
   const [saveStatus, setSaveStatus] = useState<'saved' | 'saving' | 'unsaved'>('saved')
   const [isDownloading, setIsDownloading] = useState(false)
 
@@ -27,7 +34,6 @@ export default function EditorClient({ initialData, metadata }: { initialData: a
 
   const saveToSupabase = useCallback(async (currentData: ResumeData) => {
     setSaveStatus('saving')
-    setIsSaving(true)
     const supabase = createClient()
     
     // Update data
@@ -54,7 +60,6 @@ export default function EditorClient({ initialData, metadata }: { initialData: a
     } else {
       setSaveStatus('saved')
     }
-    setIsSaving(false)
   }, [metadata.id])
 
   // Custom debounce hook for saving
@@ -67,7 +72,7 @@ export default function EditorClient({ initialData, metadata }: { initialData: a
     }, 2000)
 
     return () => clearTimeout(handler)
-  }, [data, saveToSupabase])
+  }, [data, saveToSupabase, saveStatus])
 
   // Determine if there are unsaved changes
   useEffect(() => {
@@ -75,7 +80,7 @@ export default function EditorClient({ initialData, metadata }: { initialData: a
     if (!isInitial && saveStatus === 'saved') {
       setSaveStatus('unsaved')
     }
-  }, [data, initialData])
+  }, [data, initialData, saveStatus])
 
 
   const downloadPDF = async () => {
